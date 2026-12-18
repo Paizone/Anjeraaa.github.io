@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Keys and system files
+*.key
+*.pem
+.DS_Store
+Thumbs.db
