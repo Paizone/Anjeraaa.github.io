@@ -19,3 +19,20 @@ toggle.addEventListener("click", function () {
 });
 
 syncToggle();
+
+// Secret door to The Room: triple-click the logo
+(function () {
+  var logo = document.querySelector(".logo");
+  if (!logo) return;
+  var clicks = 0, timer = null;
+  logo.addEventListener("click", function (e) {
+    clicks++;
+    clearTimeout(timer);
+    timer = setTimeout(function () { clicks = 0; }, 700);
+    if (clicks >= 3) {
+      e.preventDefault();
+      clicks = 0;
+      window.location.href = "room/";
+    }
+  });
+})();

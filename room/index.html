@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Keep search engines from listing the room -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The Room</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/room.css" />
+</head>
+<body>
+
+  <!-- Passcode screen (only shown if you set a passcode in Settings) -->
+  <div id="lock" class="lock" hidden></div>
+
+  <!-- The room scene is drawn here by js/scene.js -->
+  <main class="stage"><div id="scene" class="scene" aria-label="Your room"></div></main>
+
+  <!-- Top bar -->
+  <header id="hud" class="hud"></header>
+
+  <!-- Today's plan -->
+  <aside id="today" class="today" aria-label="Today's plan"></aside>
+
+  <!-- Small helpers -->
+  <div id="label" class="label" aria-hidden="true"></div>
+  <div id="bubble" class="bubble" hidden></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <noscript><p style="color:#fff;padding:2rem">The Room needs JavaScript.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
