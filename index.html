@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: projects, skills and contact." />
+
+  <!-- Fonts: pixel heading + mono body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet" />
+
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#top" class="logo" aria-label="Home">YN</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Anjera</h1>
+        <p class="tagline">
+          Aspiring developer building small, useful things.
+          Currently learning and shipping in public.
+        </p>
+        <div class="buttons">
+          <a href="#projects" class="btn btn-solid">See Projects</a>
+          <a href="https://github.com/yourusername" class="btn btn-link" target="_blank" rel="noopener">GitHub &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- PHOTO FRAME: swap images/photo.png to change the picture -->
+      <figure class="photo" id="photo">
+        <div class="photo-inner">
+          <img src="images/photo.png" alt="Illustration of me with crossed arms in an orange sweater" width="1280" height="1280" />
+        </div>
+      </figure>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="grid">
+        <!-- Copy one card per project. Replace the text and links. -->
+        <article class="card empty">
+          <h3>Project coming soon</h3>
+          <p>Your first project will go here.</p>
+        </article>
+        <article class="card empty">
+          <h3>Project coming soon</h3>
+          <p>Your second project will go here.</p>
+        </article>
+        <article class="card empty">
+          <h3>Project coming soon</h3>
+          <p>Your third project will go here.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p class="about-text">
+        Write 2 to 3 short sentences here: who you are, what you're learning,
+        and what kind of work you want to do.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <ul class="links">
+        <li><a href="https://github.com/Paizone" target="_blank" rel="noopener">GitHub</a></li>
+        <!-- Use a contact form service or a link to your LinkedIn instead of a personal email if you'd rather not publish it. -->
+        <li><a href="https://www.linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year">2026</span> Your Name</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/photo-effect.js"></script>
+</body>
+</html>

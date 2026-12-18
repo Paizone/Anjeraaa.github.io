@@ -1,0 +1,243 @@
+/* ---------- Theme (light mode) ---------- */
+:root {
+  --bg: #f2f2f0;
+  --fg: #0b0b0b;
+  --muted: #5c5c5a;
+  --line: #d9d9d6;
+  --card: #fafaf9;
+  --scan: rgba(0, 0, 0, 0.07);
+
+  --font-pixel: "Pixelify Sans", monospace;
+  --font-body: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ---------- Theme (dark mode) ---------- */
+[data-theme="dark"] {
+  --bg: #0e0e0f;
+  --fg: #f0f0ee;
+  --muted: #9a9a96;
+  --line: #2a2a2c;
+  --card: #161617;
+  --scan: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5vw;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(6px);
+}
+.logo {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 22px;
+}
+.nav nav { display: flex; gap: 28px; font-size: 13px; }
+.nav nav { align-items: center; }
+.nav nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.theme-toggle {
+  font: inherit;
+  font-size: 12px;
+  color: var(--fg);
+  background: transparent;
+  border: 1px solid var(--fg);
+  padding: 4px 10px;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--fg); color: var(--bg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: calc(100vh - 70px);
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  align-items: center;
+  gap: 2vw;
+  padding: 4vh 5vw 0;      /* no bottom padding: the character stands on the line below */
+}
+.hero-text { padding-bottom: 8vh; }
+.hero h1 {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: clamp(56px, 10vw, 128px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  margin: 0 0 32px;
+}
+.tagline {
+  max-width: 38ch;
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+/* ---------- Buttons ---------- */
+.buttons { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.btn { font-size: 13px; padding: 10px 18px; }
+.btn-solid {
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+}
+.btn-solid:hover { background: transparent; color: var(--fg); }
+.btn-link { padding-left: 0; }
+.btn-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Photo (transparent PNG, no box) ---------- */
+/* Tweak these two numbers to resize / nudge the character:
+   --photo-scale: bigger number = bigger character
+   --photo-x:     moves it left/right (as % of the frame width) */
+.photo {
+  --photo-scale: 1.25;
+  --photo-x: 0%;
+
+  position: relative;
+  margin: 0;
+  align-self: end;
+  justify-self: end;
+  height: min(82vh, 760px);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: none;
+  border: none;
+}
+/* Extends 10px below the frame so the gentle float never shows a gap at the bottom */
+.photo-inner {
+  position: absolute;
+  inset: 0 0 -10px 0;
+  /* 1) reveal top to bottom in pixel-like steps, then 2) float gently */
+  animation:
+    reveal 1.4s steps(28) both,
+    float 5s ease-in-out 1.4s infinite;
+}
+.photo-inner img,
+.photo-inner canvas {
+  position: absolute;
+  max-width: none;
+}
+.photo-inner img {
+  bottom: 0;
+  left: var(--photo-x);
+  width: calc(var(--photo-scale) * 100%);
+  height: auto;
+}
+/* js/photo-effect.js adds a canvas on top; the <img> stays for accessibility */
+.photo-inner canvas { inset: 0; width: 100%; height: 100%; }
+.photo.has-canvas .photo-inner img { visibility: hidden; }
+
+/* Dark mode: sticker-style white outline so the black lines stay visible */
+[data-theme="dark"] .photo-inner img,
+[data-theme="dark"] .photo-inner canvas {
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
+}
+
+/* Scanlines drawn only on the character (masked by the image itself) */
+.photo-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    var(--scan) 3px 4px
+  );
+  -webkit-mask-image: url("../images/photo.png");
+          mask-image: url("../images/photo.png");
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: calc(var(--photo-scale) * 100%) auto;
+          mask-size: calc(var(--photo-scale) * 100%) auto;
+  -webkit-mask-position: var(--photo-x) 100%;
+          mask-position: var(--photo-x) 100%;
+  animation: scan 8s linear infinite;
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -6px; }
+}
+@keyframes scan {
+  from { background-position: 0 0; }
+  to   { background-position: 0 40px; }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 80px 5vw;
+  border-top: 1px solid var(--line);
+}
+.section h2 {
+  font-family: var(--font-pixel);
+  font-size: 32px;
+  margin: 0 0 32px;
+}
+
+/* ---------- Project cards ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 24px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--fg); }
+.card h3 { margin: 0 0 8px; font-size: 16px; }
+.card p { margin: 0; color: var(--muted); }
+.card.empty { border-style: dashed; }
+
+/* ---------- About / Contact ---------- */
+.about-text { max-width: 60ch; color: var(--muted); margin: 0; }
+.links { list-style: none; padding: 0; margin: 0; display: flex; gap: 28px; }
+.links a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 32px 5vw;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer p { margin: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 6vh; }
+  .hero-text { padding-bottom: 4vh; }
+  .photo { justify-self: center; height: auto; width: min(100%, 520px); }
+  .nav nav { gap: 16px; }
+}
+
+/* Respect reduced-motion settings (for the animations later) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
